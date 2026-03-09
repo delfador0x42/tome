@@ -1,0 +1,249 @@
+/* ===== Dojo — cinematic dark theme ===== */
+
+/* Dark palette: never pure black, never pure white */
+:root {
+  --dojo-void:      #0a0a0f;
+  --dojo-surface:   #111118;
+  --dojo-panel:     #16161f;
+  --dojo-border:    #1e1e2a;
+  --dojo-muted:     #6b6b80;
+  --dojo-text:      #e0e0ec;
+  --dojo-bright:    #f0f0fa;
+  --dojo-accent:    #5b8fff;
+  --dojo-accent-2:  #7c5bff;
+  --dojo-glow:      rgba(91, 143, 255, 0.15);
+}
+
+/* ===== Force dark everywhere — override both light and dark tokens ===== */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* backgrounds */
+  --sl-color-bg:            var(--dojo-void);
+  --sl-color-bg-sidebar:    var(--dojo-surface);
+  --sl-color-bg-nav:        var(--dojo-surface);
+  --sl-color-bg-badge:      var(--dojo-panel);
+
+  /* Starlight gray scale — remap to dark palette */
+  --sl-color-black:         var(--dojo-panel);
+  --sl-color-gray-1:        var(--dojo-bright);
+  --sl-color-gray-2:        var(--dojo-text);
+  --sl-color-gray-3:        var(--dojo-muted);
+  --sl-color-gray-4:        #3a3a4a;
+  --sl-color-gray-5:        var(--dojo-border);
+  --sl-color-gray-6:        var(--dojo-surface);
+  --sl-color-gray-7:        var(--dojo-void);
+  --sl-color-white:         var(--dojo-bright);
+
+  /* text */
+  --sl-color-text:          var(--dojo-text);
+  --sl-color-text-accent:   var(--dojo-bright);
+
+  /* accents */
+  --sl-color-text-invert:   var(--dojo-void);
+  --sl-color-accent-low:    #1a1a2e;
+  --sl-color-accent:        var(--dojo-accent);
+  --sl-color-accent-high:   #a3c4ff;
+
+  /* borders & hairlines */
+  --sl-color-hairline:      var(--dojo-border);
+  --sl-color-hairline-light: #1a1a24;
+  --sl-color-hairline-shade: var(--dojo-border);
+
+  /* typography */
+  --sl-font:                'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --sl-font-mono:           'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --sl-text-h1:             clamp(1.8rem, 4vw, 2.4rem);
+  --sl-text-h2:             clamp(1.35rem, 3vw, 1.7rem);
+  --sl-text-h3:             clamp(1.1rem, 2.5vw, 1.3rem);
+  --sl-text-body:           1rem;
+  --sl-line-height:         1.7;
+
+  /* content width — 60-80 chars for reading */
+  --sl-content-width:       72ch;
+}
+
+/* Hide the theme toggle — dark only */
+starlight-theme-select {
+  display: none !important;
+}
+
+/* ===== Global body ===== */
+body {
+  background: var(--dojo-void);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Main content area — reading mode ===== */
+.sl-markdown-content {
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: var(--dojo-text);
+}
+
+.sl-markdown-content > * + * {
+  margin-top: 1.5em;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  color: var(--dojo-bright);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 2.5em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--dojo-border);
+}
+
+.sl-markdown-content a {
+  color: var(--dojo-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.sl-markdown-content a:hover {
+  border-bottom-color: var(--dojo-accent);
+}
+
+/* ===== Sidebar polish ===== */
+nav.sidebar {
+  border-right: 1px solid var(--dojo-border);
+}
+
+/* Active sidebar link glow */
+[data-current="true"] > a,
+[aria-current="page"] {
+  background: var(--dojo-glow) !important;
+  border-radius: 0.375rem;
+}
+
+/* ===== Code blocks — glassmorphism ===== */
+.expressive-code {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--dojo-border) !important;
+  background: rgba(17, 17, 24, 0.8) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* ===== Admonitions / callouts — subtle glow borders ===== */
+.starlight-aside {
+  border-radius: 0.5rem;
+  border-left: 3px solid var(--dojo-accent);
+  background: var(--dojo-panel);
+  padding: 1rem 1.25rem;
+}
+
+.starlight-aside--note {
+  border-left-color: var(--dojo-accent);
+}
+
+.starlight-aside--tip {
+  border-left-color: #5bffa0;
+}
+
+.starlight-aside--caution {
+  border-left-color: #ffa95b;
+}
+
+.starlight-aside--danger {
+  border-left-color: #ff5b5b;
+}
+
+/* ===== Table of Contents — scroll-aware highlighting ===== */
+starlight-toc a {
+  color: var(--dojo-muted);
+  font-size: 0.85rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+starlight-toc a:hover,
+starlight-toc a[aria-current="true"] {
+  color: var(--dojo-accent);
+  padding-left: 0.25rem;
+}
+
+/* ===== Splash/hero pages — cinematic mode ===== */
+[data-page-template="splash"] {
+  --sl-color-bg: transparent;
+}
+
+[data-page-template="splash"] header {
+  border-bottom: none;
+}
+
+/* ===== Subtle scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dojo-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dojo-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dojo-muted);
+}
+
+/* ===== Selection highlight ===== */
+::selection {
+  background: rgba(91, 143, 255, 0.3);
+  color: var(--dojo-bright);
+}
+
+/* ===== Smooth transitions on everything ===== */
+a, button, summary {
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+/* ===== Card links for topic indexes ===== */
+.topic-card {
+  display: block;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--dojo-border);
+  background: var(--dojo-panel);
+  color: var(--dojo-text);
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.topic-card:hover {
+  border-color: var(--dojo-accent);
+  box-shadow: 0 0 20px var(--dojo-glow);
+  transform: translateY(-2px);
+}
+
+.topic-card h3 {
+  color: var(--dojo-bright);
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.topic-card p {
+  color: var(--dojo-muted);
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}

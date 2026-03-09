@@ -1,0 +1,135 @@
+---
+title: Dojo
+description: Zero to paragon. The shortest path through the knowledge graph.
+template: splash
+hero:
+  title: |
+    <span style="letter-spacing: 0.15em; font-weight: 300;">D O J O</span>
+  tagline: The shortest path from knowing nothing to understanding everything. Every layer, every byte, every cycle.
+  actions:
+    - text: Enter the Dojo
+      link: /welcome/
+      icon: right-arrow
+      variant: primary
+    - text: The Integration Test
+      link: /networking/google/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div style="max-width: 72ch; margin: 3rem auto 0; padding: 0 1rem;">
+
+## I — The Machine
+
+<CardGrid>
+  <Card title="From Transistors to Programs" icon="seti:crystal">
+    Dumb silicon executing your code. Gates, memory, CPU, the fetch-execute cycle.
+  </Card>
+  <Card title="Memory Layout" icon="seti:hex">
+    Stack, heap, .text, .data, .bss. Where every byte of your program lives.
+  </Card>
+  <Card title="Cache Hierarchy" icon="rocket">
+    Why some memory accesses are 100x faster. Cache lines, MESI, false sharing.
+  </Card>
+</CardGrid>
+
+## II — C Programming
+
+<CardGrid>
+  <Card title="Fundamentals" icon="seti:c">
+    Types as byte widths. The language one step above the machine.
+  </Card>
+  <Card title="Pointers and Memory" icon="seti:c">
+    A variable that holds an address. The single most important concept in C.
+  </Card>
+  <Card title="Functions and Flow" icon="seti:c">
+    Stack frames, calling conventions, function pointers. How calls work physically.
+  </Card>
+  <Card title="Compilation Pipeline" icon="seti:c">
+    Preprocessor, compiler, assembler, linker. Source to binary in four stages.
+  </Card>
+</CardGrid>
+
+## III — Operating Systems
+
+<CardGrid>
+  <Card title="OS Concepts" icon="setting">
+    Scheduling, syscalls, kernel vs user mode. The resource manager.
+  </Card>
+  <Card title="Virtual Memory" icon="laptop">
+    The lie your process believes. Page tables, TLB, page faults.
+  </Card>
+  <Card title="Processes and Concurrency" icon="laptop">
+    fork/exec, threads, mutexes, atomics, deadlocks, event loops.
+  </Card>
+  <Card title="Unix Systems Programming" icon="laptop">
+    Syscall interface, signals, IPC, epoll, ELF internals, kernel modules.
+  </Card>
+</CardGrid>
+
+## IV — Networking
+
+<CardGrid>
+  <Card title="How the Internet Works" icon="globe">
+    Seven layers from physical wire to application. No magic — just protocols.
+  </Card>
+  <Card title="Protocols in Depth" icon="globe">
+    DHCP, DNS, ARP, TCP, HTTP, sockets. The byte-level details.
+  </Card>
+  <Card title="End to End: google.com" icon="star">
+    The integration test. Keystroke to pixels through every layer of the stack.
+  </Card>
+</CardGrid>
+
+## V — Data Structures & Algorithms
+
+<CardGrid>
+  <Card title="Data Structures" icon="list-format">
+    Arrays, linked lists, hash tables, trees, graphs. How to organize information.
+  </Card>
+  <Card title="Algorithms" icon="list-format">
+    Sorting, searching, traversal. Big-O and the art of efficient computation.
+  </Card>
+</CardGrid>
+
+## VI — Security
+
+<CardGrid>
+  <Card title="Assembly to Exploitation" icon="warning">
+    x86-64 assembly, stack overflows, shellcode, binary protections, reverse engineering.
+  </Card>
+  <Card title="Advanced Attacks" icon="warning">
+    Use-after-free, format strings, heap exploitation, race conditions, ROP chains.
+  </Card>
+  <Card title="Cryptography" icon="warning">
+    AES, RSA, Diffie-Hellman, TLS 1.3, hashing, digital signatures.
+  </Card>
+</CardGrid>
+
+## VII — Python & Engineering
+
+<CardGrid>
+  <Card title="Python" icon="seti:python">
+    The productivity language. Classes, error handling, the standard toolkit.
+  </Card>
+  <Card title="Engineering" icon="document">
+    Git, CI/CD, testing, project management. Shipping software professionally.
+  </Card>
+</CardGrid>
+
+## VIII–X — Domains
+
+<CardGrid>
+  <Card title="Infrastructure" icon="server">
+    Containers, databases, cloud, distributed systems. Building at scale.
+  </Card>
+  <Card title="Embedded Systems" icon="seti:hex">
+    MCUs, GPIO, RTOS, FPGA, firmware. Programming the physical world.
+  </Card>
+  <Card title="Data Science & ML" icon="seti:json">
+    Statistics, ML, deep learning, NLP. Finding patterns, making predictions.
+  </Card>
+</CardGrid>
+
+</div>
